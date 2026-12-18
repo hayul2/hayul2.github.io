@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Google Trends 인기검색어 스냅샷으로 블로그 글감을 찾고, 제목 후보·아웃라인 템플릿과 함께 보드에 저장하는 정적 웹 앱">
+  <title>BlogTrendTracker · 블로그 글감 &amp; 인기검색어</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%235661f5'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✍️</div>
+        <div>
+          <h1>BlogTrendTracker</h1>
+          <p>인기검색어로 찾고, 글감으로 쌓는 블로그 기획 보드</p>
+        </div>
+      </div>
+      <div class="snapshot-info" id="snapshot-info" aria-live="polite">
+        <span class="snapshot-source" id="snapshot-source">출처 · Google Trends 한국 일간 인기검색어</span>
+        <span class="snapshot-time" id="snapshot-time">기준 시각 확인 중…</span>
+        <span class="snapshot-note">스냅샷 데이터 · 자동 갱신 안 됨</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="주요 메뉴">
+      <button class="tab is-active" id="tab-trends" role="tab" aria-selected="true" aria-controls="panel-trends" data-tab="trends">
+        <span class="tab-label">🔥 인기검색어</span>
+        <span class="tab-count" id="trend-count">–</span>
+      </button>
+      <button class="tab" id="tab-ideas" role="tab" aria-selected="false" aria-controls="panel-ideas" data-tab="ideas">
+        <span class="tab-label">🗂 내 글감 보드</span>
+        <span class="tab-count" id="idea-count">–</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- ① 인기검색어 탭 -->
+      <section id="panel-trends" class="panel" role="tabpanel" aria-labelledby="tab-trends">
+        <div class="panel-head">
+          <div class="chips" id="trend-category-chips" role="group" aria-label="카테고리 선택"></div>
+          <button class="btn btn-primary" id="refresh-trends-btn" type="button" title="저장된 스냅샷 파일(data/trends.json)을 다시 읽습니다. 새로 수집하지는 않아요.">
+            <span class="btn-icon" aria-hidden="true">⟳</span> 스냅샷 다시 읽기
+          </button>
+        </div>
+        <div class="status-strip" id="trend-status" aria-live="polite"></div>
+        <div class="card-grid" id="trend-list"></div>
+      </section>
+
+      <!-- ② 내 글감 보드 탭 -->
+      <section id="panel-ideas" class="panel is-hidden" role="tabpanel" aria-labelledby="tab-ideas">
+        <div class="stats-grid" id="stats-grid"></div>
+
+        <div class="board-toolbar">
+          <div class="chips" id="status-chips" role="group" aria-label="상태 필터"></div>
+          <div class="filters">
+            <select id="idea-category-filter" aria-label="카테고리 필터"></select>
+            <select id="idea-sort" aria-label="정렬">
+              <option value="newest">최신순</option>
+              <option value="updated">최근 수정순</option>
+              <option value="oldest">오래된순</option>
+              <option value="title">제목순</option>
+            </select>
+            <input type="search" id="idea-search" placeholder="제목·키워드·메모 검색" aria-label="글감 검색" autocomplete="off">
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-ghost" id="export-btn" type="button">⬇ 마크다운 내보내기</button>
+            <button class="btn btn-primary" id="new-idea-btn" type="button">＋ 새 글감</button>
+          </div>
+        </div>
+
+        <div id="idea-list" class="idea-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="page-note">
+      정적 GitHub Pages 버전 · 인기검색어는 <code>data/trends.json</code> 스냅샷을 읽어 보여 주고, 저장한 글감은 이 브라우저(localStorage)에만 남습니다.
+    </footer>
+  </div>
+
+  <!-- 글감 등록/수정 모달 -->
+  <div class="modal-backdrop is-hidden" id="idea-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modal-title">새 글감</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <form id="idea-form" class="modal-body" novalidate>
+        <input type="hidden" id="idea-id">
+
+        <label class="field">
+          <span>제목 <em>*</em></span>
+          <input id="idea-title" type="text" maxlength="200" placeholder="예: 제주 겨울 여행 코스" autocomplete="off">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>카테고리</span>
+            <select id="idea-category"></select>
+          </label>
+          <label class="field">
+            <span>상태</span>
+            <select id="idea-status"></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>원본 키워드 <small>인기검색어에서 저장한 경우</small></span>
+          <input id="idea-keyword" type="text" maxlength="200" placeholder="예: 제주 겨울 여행" autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span>발행 URL <small>발행완료일 때 입력</small></span>
+          <input id="idea-url" type="url" maxlength="500" placeholder="https://blog.example.com/..." autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span>메모</span>
+          <textarea id="idea-notes" rows="3" maxlength="4000" placeholder="핵심 포인트, 참고 자료 등"></textarea>
+        </label>
+
+        <div class="template-box">
+          <div class="template-head">
+            <label class="check">
+              <input type="checkbox" id="idea-generate" checked>
+              <span id="generate-label">제목 후보·아웃라인 템플릿 자동 생성</span>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="preview-template-btn">템플릿 미리보기</button>
+          </div>
+          <div id="template-preview" class="template-preview is-hidden"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="modal-cancel">취소</button>
+          <button type="submit" class="btn btn-primary" id="modal-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
