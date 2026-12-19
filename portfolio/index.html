@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김하율 · C# / .NET 개발자 포트폴리오</title>
+<meta name="description" content="C# / .NET 개발자 김하율의 포트폴리오. Qoo10 상품 수집·공유 도구와 블로그 글감 보드 두 개의 개인 프로젝트, 웹 개발 경력 3년 8개월을 정리했다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c33'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' fill='%238fc0ff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0f1c33;
+    --navy-2: #16294a;
+    --blue: #2563eb;
+    --blue-2: #60a5fa;
+    --blue-soft: #e8effd;
+    --teal: #0d9488;
+    --teal-soft: #e3f5f2;
+    --ink: #172033;
+    --muted: #5a667a;
+    --line: #dce3ec;
+    --bg: #f5f8fc;
+    --card: #ffffff;
+    --radius: 16px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans CJK KR", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.72;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3, h4 { line-height: 1.3; margin: 0; letter-spacing: -0.02em; color: var(--navy); }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  code {
+    font-family: "Noto Sans Mono CJK KR", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: #edf2fa;
+    color: #1e3a8a;
+    padding: 1px 5px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 28, 51, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-in { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .brand small { color: #9fb6dc; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .brand:hover { text-decoration: none; }
+  .nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+  .nav-links a {
+    color: #cdd9ee; font-size: 0.9rem; font-weight: 500; padding: 8px 12px; border-radius: 8px;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); text-decoration: none; }
+  .nav-links a.gh { color: #fff; border: 1px solid rgba(255,255,255,0.28); margin-left: 6px; }
+  .nav-toggle { display: none; margin-left: auto; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(59,130,246,0.35), transparent 60%),
+      radial-gradient(700px 360px at -10% 110%, rgba(13,148,136,0.25), transparent 60%),
+      linear-gradient(160deg, #0b1730 0%, #11244a 55%, #132a55 100%);
+    color: #fff;
+    padding: 86px 0 74px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 85%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 85%);
+    pointer-events: none;
+  }
+  .hero-in { position: relative; display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 48px; align-items: center; }
+  .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.22em; color: #8fc0ff; }
+  .hero h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 4rem); margin-top: 14px; letter-spacing: -0.03em; }
+  .hero .role { font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: #8fc0ff; font-weight: 600; margin-top: 4px; }
+  .hero .desc { color: #d3def0; margin-top: 20px; max-width: 620px; font-size: 1.02rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; text-decoration: none; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); text-decoration: none; }
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 18px; padding: 24px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-card h2 { color: #fff; font-size: 0.82rem; letter-spacing: 0.16em; font-weight: 700; color: #9fb6dc; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .hero-stat .v { font-size: 1.45rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+  .hero-stat .k { font-size: 0.82rem; color: #aebbd2; margin-top: 2px; }
+  .hero-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
+  .hero-stack span { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #dce7f7; }
+
+  /* ---------- Section ---------- */
+  section.block { padding: 78px 0 12px; }
+  section.block + section.block { padding-top: 64px; }
+  .sec-head { margin-bottom: 30px; }
+  .sec-head .n { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; color: var(--blue); }
+  .sec-head h2 { font-size: clamp(1.65rem, 3.4vw, 2.15rem); margin-top: 8px; }
+  .sec-head p { color: var(--muted); margin-top: 10px; max-width: 720px; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .fact .k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
+  .fact .v { font-size: 1.08rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
+  .fact .s { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+  .fact a { font-weight: 700; }
+
+  .h3 { font-size: 1.12rem; margin: 34px 0 14px; display: flex; align-items: center; gap: 10px; }
+  .h3::before { content: ""; width: 5px; height: 20px; border-radius: 3px; background: var(--blue); }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .skill .t { font-weight: 700; color: var(--navy); display: flex; gap: 8px; align-items: baseline; }
+  .skill .t span { color: var(--blue); font-size: 0.78rem; font-weight: 700; }
+  .skill .d { font-size: 0.9rem; color: #3d4a5e; margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag { font-size: 0.84rem; padding: 5px 12px; border-radius: 999px; background: #e9eff8; color: #2c3a50; border: 1px solid #d9e2ee; }
+  .tag.on { background: var(--blue-soft); color: #1d4ed8; border-color: #c7d7fb; }
+
+  /* ---------- Projects ---------- */
+  .project {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 30px 32px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 2px rgba(15,28,51,0.04);
+  }
+  .p-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+  .p-index { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: var(--blue); }
+  .p-title { font-size: clamp(1.5rem, 2.8vw, 1.95rem); margin-top: 4px; letter-spacing: -0.025em; }
+  .p-title span { display: block; font-size: 1rem; font-weight: 500; color: #4b5a72; margin-top: 4px; letter-spacing: -0.01em; }
+  .p-links { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .p-links .period { font-size: 0.84rem; color: var(--muted); }
+  .gh-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 700; color: var(--navy); border: 1px solid #bcc8d9; background: #fff; border-radius: 10px; padding: 7px 12px; }
+  .gh-link:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+  .p-body { display: grid; grid-template-columns: 1fr; gap: 8px; padding-top: 20px; }
+  .p-goal { font-size: 1.02rem; color: #263248; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .badge { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: var(--blue-soft); color: #1d4ed8; }
+  .badge.g { background: var(--teal-soft); color: #0f766e; }
+  .badge.n { background: #edf1f6; color: #3d4a5e; }
+  .p-block-title { font-size: 0.98rem; font-weight: 700; color: var(--navy); margin: 24px 0 8px; }
+  .p-block-title small { font-weight: 500; color: var(--muted); font-size: 0.82rem; margin-left: 6px; }
+  ul.bullets li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #2b3850; }
+  ul.bullets li::before { content: ""; position: absolute; left: 2px; top: 0.68em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  ul.bullets li b { color: var(--navy); }
+
+  .stack-list { display: grid; gap: 6px; font-size: 0.92rem; }
+  .stack-list div { display: grid; grid-template-columns: 118px 1fr; gap: 10px; padding: 7px 10px; background: var(--bg); border-radius: 8px; }
+  .stack-list dt { font-weight: 700; color: var(--navy); font-size: 0.86rem; }
+  .stack-list dd { margin: 0; color: #344155; }
+
+  .table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+  .p-body > *, .grid2 > *, .grid3 > *, .edu-grid > *, .gallery > * { min-width: 0; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.62; }
+  table.tbl th { background: var(--navy); color: #fff; text-align: left; padding: 10px 14px; font-weight: 700; font-size: 0.84rem; white-space: nowrap; }
+  table.tbl td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl tr:nth-child(even) td { background: #f8fafd; }
+  table.tbl td:first-child { font-weight: 700; color: var(--navy); }
+  table.tbl.nowrap td:first-child { white-space: nowrap; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .metric { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; }
+  .metric .v { font-size: 1.5rem; font-weight: 700; color: var(--blue); line-height: 1.2; letter-spacing: -0.02em; }
+  .metric .v small { font-size: 0.86rem; color: var(--navy); margin-left: 3px; }
+  .metric .k { font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
+  .metric .d { font-size: 0.8rem; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+  .metric.teal .v { color: var(--teal); }
+  .note { font-size: 0.86rem; color: var(--muted); margin-top: 12px; line-height: 1.65; }
+
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 4px; }
+  .flow .step { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .flow .step .n { font-size: 0.66rem; font-weight: 700; color: var(--blue); letter-spacing: 0.08em; }
+  .flow .step .t { font-size: 0.84rem; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .flow .step .d { font-size: 0.7rem; color: var(--muted); }
+
+  .gallery { display: grid; gap: 14px; margin-top: 10px; }
+  .gallery.two { grid-template-columns: 1fr 1fr; }
+  .gallery.qoo-lower { grid-template-columns: 210px 1fr; align-items: start; }
+  figure.shot { margin: 0; }
+  figure.shot a { display: block; border: 1px solid #c9d3e0; border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  figure.shot img { display: block; width: 100%; height: auto; transition: transform 0.25s ease; }
+  figure.shot a:hover img { transform: scale(1.012); }
+  figure.shot figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+  figure.shot figcaption b { color: var(--navy); }
+
+  .runbox { margin-top: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 0.88rem; color: #334155; }
+  .runbox b { color: var(--navy); display: block; margin-bottom: 4px; font-size: 0.9rem; }
+
+  /* ---------- Career ---------- */
+  .timeline { display: grid; gap: 14px; }
+  .job { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; display: grid; grid-template-columns: 170px 1fr; gap: 22px; }
+  .job .when { font-weight: 700; color: var(--navy); }
+  .job .when small { display: block; font-weight: 500; color: var(--muted); font-size: 0.82rem; }
+  .job .co { font-size: 1.08rem; font-weight: 700; color: var(--navy); }
+  .job .role { font-size: 0.86rem; color: var(--blue); font-weight: 700; margin-top: 2px; }
+  .job .what { color: #344155; font-size: 0.94rem; margin-top: 8px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .card .ph { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .card .pt { font-weight: 700; color: var(--navy); font-size: 1rem; }
+  .card .py { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+  .card .ps { font-size: 0.82rem; color: var(--blue); font-weight: 700; margin-top: 3px; }
+  .card .pd { font-size: 0.9rem; color: #344155; margin-top: 8px; }
+  .card .pf { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  .callout { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 12px; padding: 16px 20px; color: #334155; font-size: 0.95rem; }
+  .callout b { display: block; color: var(--navy); margin-bottom: 4px; }
+
+  /* ---------- Education ---------- */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .kv { display: grid; gap: 0; }
+  .kv div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e6ecf3; font-size: 0.94rem; }
+  .kv div:last-child { border-bottom: 0; }
+  .kv dt { color: var(--muted); font-weight: 700; font-size: 0.84rem; }
+  .kv dd { margin: 0; color: var(--ink); }
+  .repos { display: grid; gap: 10px; }
+  .repo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .repo .nm { font-weight: 700; color: var(--navy); min-width: 150px; }
+  .repo .ds { color: var(--muted); font-size: 0.88rem; flex: 1; min-width: 220px; }
+  .repo a { font-weight: 700; font-size: 0.86rem; }
+
+  footer.site-footer { margin-top: 72px; background: var(--navy); color: #9fb6dc; padding: 34px 0; font-size: 0.86rem; }
+  .foot-in { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; }
+  .foot-in b { color: #fff; }
+  .foot-in a { color: #8fc0ff; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .hero-in { grid-template-columns: 1fr; gap: 30px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .flow { grid-template-columns: repeat(3, 1fr); }
+    .grid3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 15px; }
+    .wrap { width: calc(100% - 28px); }
+    .nav-toggle { display: inline-block; }
+    .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(15,28,51,0.98); flex-direction: column; align-items: stretch; padding: 10px 16px 16px; gap: 2px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 12px; }
+    .nav-links a.gh { margin-left: 0; text-align: center; }
+    .hero { padding: 56px 0 48px; }
+    .project { padding: 22px 18px 24px; border-radius: 18px; }
+    .p-links { align-items: flex-start; }
+    .facts, .skills, .grid2, .grid3, .edu-grid, .gallery.two, .gallery.qoo-lower { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 8px; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .kv div { grid-template-columns: 120px 1fr; }
+    .stack-list div { grid-template-columns: 92px 1fr; }
+    .gallery.qoo-lower { max-width: 260px; }
+    table.tbl { min-width: 560px; }
+    table.tbl.nowrap td:first-child { white-space: normal; }
+    code { white-space: normal; overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    figure.shot img { transition: none; }
+  }
+
+  /* ---------- Additions (revised edition) ---------- */
+  .p-body p.para { margin: 0 0 15px; font-size: 1rem; color: #263248; line-height: 1.8; }
+  .p-body p.para:last-child { margin-bottom: 0; }
+  .p-body p.para code { white-space: normal; overflow-wrap: anywhere; }
+  .flow.four { grid-template-columns: repeat(4, 1fr); }
+  .gallery.qoo-lower .shot img { max-height: 360px; object-fit: contain; }
+  @media (max-width: 960px) {
+    .flow.four { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .flow.four { grid-template-columns: 1fr 1fr; }
+    .gallery.qoo-lower .shot img { max-height: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">김하율 <small>C# / .NET Developer</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">메뉴</button>
+    <nav class="nav-links" id="navLinks" aria-label="주요 섹션">
+      <a href="#profile">프로필</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#career">경력</a>
+      <a href="#education">학력</a>
+      <a class="gh" href="https://github.com/hayul2" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="kicker">PORTFOLIO · 2026.12</div>
+        <h1>김하율</h1>
+        <div class="role">C# / .NET 개발자</div>
+        <p class="desc">2021년부터 웹 퍼블리싱과 프론트엔드 개발을 했다. 회사에서는 Vue 기반 화면, JSP·Java 관리자페이지, C# 기프티콘 판매 사이트를 맡았다. 2025년 11월 회사를 그만두고, 지금은 한국방송통신대학교 컴퓨터과학과에 다니며 ASP.NET Core와 WinForms로 개인 프로젝트를 만들고 있다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
+          <a class="btn btn-ghost" href="https://github.com/hayul2" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="경력 요약">
+        <h2>SUMMARY</h2>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="v">3년 8개월</div><div class="k">웹 개발 경력</div></div>
+          <div class="hero-stat"><div class="v">2개</div><div class="k">C# / .NET 8 개인 프로젝트</div></div>
+          <div class="hero-stat"><div class="v">79개</div><div class="k">BlogTrendTracker 자동 테스트</div></div>
+          <div class="hero-stat"><div class="v">2027.02</div><div class="k">방송통신대 컴퓨터과학과 졸업예정</div></div>
+        </div>
+        <div class="hero-stack">
+          <span>C#</span><span>ASP.NET Core 8</span><span>WinForms</span><span>EF Core 8</span><span>Dapper</span><span>SQLite</span><span>MySQL</span><span>xUnit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROFILE ===================== -->
+  <section class="block" id="profile">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="n">01 · PROFILE</div>
+        <h2>프로필과 기술 스택</h2>
+        <p>실무에서는 퍼블리싱과 프론트엔드로 시작해 관리자페이지와 데이터 연동, C# 웹 개발까지 맡았다. 개인 프로젝트는 기획부터 API, 화면, 테스트까지 혼자 만들었다.</p>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><div class="k">EXPERIENCE</div><div class="v">3년 8개월</div><div class="s">웹 개발 경력</div></div>
+        <div class="fact"><div class="k">FOCUS</div><div class="v">C# / .NET 8</div><div class="s">ASP.NET Core · WinForms</div></div>
+        <div class="fact"><div class="k">EDUCATION</div><div class="v">방송통신대학교 컴퓨터과학과</div><div class="s">2023.03 ~ 2027.02 졸업예정</div></div>
+        <div class="fact"><div class="k">GITHUB</div><div class="v"><a href="https://github.com/hayul2" target="_blank" rel="noopener">github.com/hayul2</a></div><div class="s">공개 저장소 2곳</div></div>
+      </div>
+
+      <h3 class="h3">기술 스택</h3>
+      <div class="skills">
+        <div class="skill"><div class="t"><span>01</span>C# / .NET 8</div><div class="d">ASP.NET Core Web API, WinForms</div></div>
+        <div class="skill"><div class="t"><span>02</span>ORM</div><div class="d">EF Core 8, Dapper</div></div>
+        <div class="skill"><div class="t"><span>03</span>데이터베이스</div><div class="d">SQLite, MySQL, MariaDB</div></div>
+        <div class="skill"><div class="t"><span>04</span>테스트</div><div class="d">xUnit, WebApplicationFactory</div></div>
+        <div class="skill"><div class="t"><span>05</span>프론트엔드</div><div class="d">HTML5, CSS3, JavaScript, Vue.js, jQuery</div></div>
+        <div class="skill"><div class="t"><span>06</span>백엔드 · API</div><div class="d">JSP, Java, Node.js, Swagger/OpenAPI</div></div>
+      </div>
+
+      <div class="tags" aria-label="기술 태그">
+        <span class="tag on">C#</span><span class="tag on">ASP.NET Core 8</span><span class="tag on">WinForms</span>
+        <span class="tag on">EF Core 8</span><span class="tag on">Dapper</span><span class="tag on">SQLite</span>
+        <span class="tag on">MySQL</span><span class="tag on">MariaDB</span><span class="tag on">xUnit</span>
+        <span class="tag on">Swagger</span><span class="tag on">PBKDF2</span>
+        <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        <span class="tag">Vue.js</span><span class="tag">JSP</span><span class="tag">Java</span>
+        <span class="tag">jQuery</span><span class="tag">Bootstrap</span><span class="tag">Ajax</span><span class="tag">Node.js</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="n">02 · PROJECTS</div>
+        <h2>C# / .NET 개인 프로젝트</h2>
+        <p>Qoo10 상품 수집·공유 도구와 블로그 글감 보드 두 가지다. 각 저장소 README에 실행 방법과 확인한 내용을 적어 두었고, 아래 내용도 실제 빌드와 테스트 결과를 바탕으로 했다.</p>
+      </div>
+
+      <!-- ===== Project 01 ===== -->
+      <article class="project" id="qoo10-crawler">
+        <div class="p-top">
+          <div>
+            <div class="p-index">PROJECT 01 · 개인 프로젝트</div>
+            <h3 class="p-title">Qoo10 상품 수집·공유 도구 <span>Qoo10-Crawler</span></h3>
+          </div>
+          <div class="p-links">
+            <span class="period">2025.04 개발, 2026.12 보수 · WinForms + ASP.NET Core 8 + MySQL</span>
+            <a class="gh-link" href="https://github.com/hayul2/Qoo10-Project" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="badges">
+            <span class="badge">WinForms (.NET 8)</span><span class="badge">ASP.NET Core 8</span><span class="badge">Dapper</span><span class="badge">MySQL</span>
+          </div>
+
+          <p class="para">Qoo10 Japan 베스트셀러 상품의 정보를 모아 표로 보고, 엑셀로 저장하고, 서버에 올려 관리자가 다시 조회할 수 있게 만든 도구다. WinForms 데스크톱 클라이언트와 ASP.NET Core 8 Web API 서버로 나뉘어 있고, 서버는 MySQL에 붙는다. 원래 2025년 4월에 만든 코드였는데 그대로는 빌드되지 않아서, 2026년 12월에 다시 돌아가게 손봤다.</p>
+
+          <p class="para">사용자는 로그인 화면에서 시작한다. 서버가 계정과 이용 만료일을 확인하고, 통과하면 메인 화면에 상품 수집, 서버 업로드, 목록 새로고침, 엑셀파일저장 버튼이 나온다. 상품 수집을 누르면 서버가 지정한 주소의 HTML을 읽어 상품 카드에서 썸네일, 브랜드, 상품명, 판매량, 가격, 할인율, 평점, 리뷰 수, 상품 URL을 꺼내 돌려준다. 오프라인에서도 돌려볼 수 있게 저장소에 샘플 HTML을 넣어 두었고, 외부 주소를 읽지 못하면 샘플로 대신 채운다.</p>
+
+          <div class="flow four" aria-label="사용 흐름">
+            <div class="step"><div class="n">STEP 01</div><div class="t">로그인</div><div class="d">계정과 이용 만료일 확인</div></div>
+            <div class="step"><div class="n">STEP 02</div><div class="t">상품 수집</div><div class="d">샘플 HTML 또는 외부 URL 파싱</div></div>
+            <div class="step"><div class="n">STEP 03</div><div class="t">서버 업로드</div><div class="d">MySQL에 트랜잭션으로 저장</div></div>
+            <div class="step"><div class="n">STEP 04</div><div class="t">새로고침 · 엑셀 저장</div><div class="d">목록 조회 후 .xlsx로 내려받기</div></div>
+          </div>
+
+          <p class="para">서버는 Controller, Service, Repository로 나뉘어 있고 데이터베이스는 Dapper로 다룬다. 관리자 화면에서는 사용자 목록 조회, 추가, 수정, 삭제, 만료일 연장을 할 수 있다. 비밀번호는 PBKDF2-SHA256으로 해시해 저장하고, 사용자 목록을 내려줄 때는 해시 값을 뺀다. 상품 업로드는 트랜잭션으로 묶어 저장하며, 관리자용 전체 상품 엑셀과 날짜별 업로드 요약 API가 따로 있다. Swagger에는 라우트 18개가 나온다.</p>
+
+          <dl class="stack-list">
+            <div><dt>클라이언트</dt><dd>.NET 8 WinForms, HttpClient(ApiClient), Newtonsoft.Json, ClosedXML</dd></div>
+            <div><dt>서버</dt><dd>ASP.NET Core 8 Web API, Dapper 2.1.66, MySql.Data 9.2.0, HtmlAgilityPack 1.12.0, ClosedXML 0.104.2, Swashbuckle 8.1.0</dd></div>
+            <div><dt>데이터베이스</dt><dd>MySQL qoo10_auth (tbl_user, tbl_uploaded_products, tbl_error_logs, tbl_action_logs), 비밀번호 PBKDF2-SHA256 10만 회·솔트 16바이트</dd></div>
+          </dl>
+
+          <p class="para">2026년 12월에 손본 부분은 대부분 원래 상태로 돌아가게 만드는 일이었다. 진입점이 비어 있는 Form1에 연결되어 있었고, MainForm에는 문법 오류가 있었다. 클라이언트의 API 호출 9개는 서버 라우트나 포트와 하나도 맞지 않아서 주소를 ApiClient 한 곳에 모으고 서버 라우트에 맞췄다. 로그인 쿼리에 expire_date와 is_admin이 빠져 모든 계정이 만료로 판정되던 것도 컬럼을 넣어 고치고, 응답에 IsAdmin과 ExpireDate를 담았다. appsettings.json에 적혀 있던 실제 DB 비밀번호는 지우고 플레이스홀더, user-secrets와 환경변수 안내, appsettings.Example.json으로 바꿨다.</p>
+
+          <p class="para">테이블도 정리했다. 세 갈래로 나뉘어 있던 상품 저장 테이블을 tbl_uploaded_products 하나로 합치고, DDL과 데모용 시드 데이터를 담은 <code>db/schema.sql</code>을 추가했다. 관리자 화면에서 사용자를 수정할 때 비밀번호 칸을 비워 두면 기존 비밀번호를 유지하게 했고, 엑셀에서 URL 값이 엉뚱한 열에 들어가던 문제와 없는 Cells["Password"]를 참조하던 코드도 고쳤다. 메인 화면이 열려 있는 동안 24시간마다 대기 목록을 올리는 타이머는 스레드에서 UI를 직접 부르지 않게 분리했다.</p>
+
+          <div class="p-block-title">실행 화면</div>
+          <div class="gallery">
+            <figure class="shot">
+              <a href="assets/qoo10-main.jpg" target="_blank" rel="noopener" aria-label="Qoo10-Crawler 메인 화면 크게 보기"><img src="assets/qoo10-main.jpg" width="1618" height="440" loading="lazy" alt="Qoo10-Crawler WinForms 메인 화면"></a>
+              <figcaption><b>WinForms 메인 화면.</b> demo 계정으로 로그인한 뒤다. 상단에 상품 수집, 서버 업로드, 목록 새로고침, 엑셀파일저장 버튼과 만료일(2027-12-31)이 있고, 샘플 상품 8건이 그리드에 보인다.</figcaption>
+            </figure>
+            <div class="gallery qoo-lower">
+              <figure class="shot">
+                <a href="assets/qoo10-login.jpg" target="_blank" rel="noopener" aria-label="Qoo10-Crawler 로그인 창 크게 보기"><img src="assets/qoo10-login.jpg" width="478" height="464" loading="lazy" alt="Qoo10-Crawler 로그인 창"></a>
+                <figcaption><b>로그인 창.</b> 서버가 계정과 만료일을 확인한 결과를 돌려준다.</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="assets/qoo10-swagger.png" target="_blank" rel="noopener" aria-label="Qoo10-Server Swagger UI 크게 보기"><img src="assets/qoo10-swagger.png" width="1280" height="900" loading="lazy" alt="Qoo10-Server Swagger UI"></a>
+                <figcaption><b>Qoo10-Server Swagger.</b> Admin, AdminProduct, Log 그룹의 라우트 18개가 보인다. http://localhost:5151/swagger</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="p-block-title">확인한 것</div>
+          <p class="para">빌드는 서버와 클라이언트 모두 경고 0, 오류 0이다. 실제 MySQL이 없던 리눅스 환경에서는 MySQL 프로토콜을 흉내 낸 목 서버를 붙여 로그인(정상, 만료, 관리자, 비밀번호 오류 401), 사용자 추가·수정·삭제, 만료 연장, 샘플 파싱 8건, 외부 URL 파싱 8건, 실패 시 샘플 대체 8건, 상품 8건 업로드, 업로드 요약, 로그 API까지 확인했다. 2026년 12월에는 Windows PC에서 MariaDB에 <code>db/schema.sql</code>을 적용하고 서버와 클라이언트를 실행해, demo 계정으로 로그인한 뒤 샘플 상품 8건이 메인 그리드에 표시되는 것까지 봤다. 관리자용 엑셀 파일 생성과 상품 업로드 후 조회는 아직 직접 확인하지 못했다. API에는 인증 토큰이 없어 외부에 공개하는 서버로는 쓸 수 없다.</p>
+
+          <div class="runbox"><b>실행 방법</b>MariaDB에서 <code>db/schema.sql</code>을 실행해 qoo10_auth 데이터베이스와 테이블, 데모 계정을 만든다. 저장소 루트에서 <code>dotnet run --project Qoo10-Server/Qoo10-Server --launch-profile http</code>로 서버를 켜고, Windows에서 <code>dotnet run --project Qoo10-Crawler</code>로 클라이언트를 실행한다. DB 비밀번호는 user-secrets나 환경변수 ConnectionStrings__DefaultConnection으로 넣는다. 서버 주소는 QOO10_API_URL로 바꿀 수 있다.</div>
+        </div>
+      </article>
+
+      <!-- ===== Project 02 ===== -->
+      <article class="project" id="blog-trend-tracker">
+        <div class="p-top">
+          <div>
+            <div class="p-index">PROJECT 02 · 개인 프로젝트</div>
+            <h3 class="p-title">인기검색어 기반 블로그 글감 보드 <span>BlogTrendTracker</span></h3>
+          </div>
+          <div class="p-links">
+            <span class="period">2026.12 · ASP.NET Core 8 + EF Core 8 + SQLite</span>
+            <a class="gh-link" href="https://github.com/hayul2/blog-trend-tracker" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+            <a class="gh-link" href="https://hayul2.github.io/blog-trends/" target="_blank" rel="noopener">라이브 데모 ↗</a>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="badges">
+            <span class="badge">ASP.NET Core 8</span><span class="badge">EF Core 8</span><span class="badge">SQLite</span><span class="badge">HTML / CSS / JavaScript</span><span class="badge g">xUnit 79</span>
+          </div>
+
+          <p class="para">블로그 글감을 찾을 때마다 여러 사이트를 돌아다니고 메모장에 옮겨 적는 일이 번거로워서 만든 개인용 도구다. Google Trends 한국 일간 인기검색어를 받아 카테고리별로 보여주고, 끌리는 키워드는 카드의 저장 버튼을 눌러 글감으로 옮긴다. 옮길 때 카테고리에 맞는 제목 후보 5개와 마크다운 아웃라인이 함께 만들어진다. 혼자 쓰려고 만든 것이라 로그인은 없다. 서버 없이 돌아가는 정적 데모를 <a href="https://hayul2.github.io/blog-trends/" target="_blank" rel="noopener">https://hayul2.github.io/blog-trends/</a> 에 올려 두었다. 인기검색어 스냅샷을 보여주고, 글감은 브라우저 저장소에 남긴다.</p>
+
+          <p class="para">서버는 ASP.NET Core 8 Web API와 EF Core 8, SQLite로 만들었다. 인기검색어는 Google Trends KR 일간 RSS에서 title, ht:approx_traffic, ht:news_item을 읽어 파싱하고, 제목이 비었거나 중복인 항목과 http가 아닌 뉴스 링크는 뺀다. 받아 온 결과는 30분 동안 캐시하고, <code>POST /api/trends/refresh</code>를 부르면 다시 받는다. 피드를 못 가져오거나 실시간 항목이 없는 카테고리는 내장 샘플로 채우고, 각 항목에는 live인지 sample인지 표시가 붙는다. 키워드 분류는 여행·맛집, IT·개발, 생활·재테크, 이슈 네 가지다.</p>
+
+          <p class="para">글감은 아이디어, 작성중, 발행완료 세 상태로 관리한다. 카테고리, 메모, 발행 URL을 함께 두고 상태나 카테고리로 거르거나 검색하고 정렬할 수 있다. 화면에는 상태별 개수와 발행률도 나온다. 발행완료로 바꾸면 발행 시각이 기록되고 다른 상태로 돌리면 지워진다. 프론트엔드는 wwwroot에 둔 HTML, CSS, JavaScript 세 파일로 끝냈고 외부 CDN이나 빌드 도구를 쓰지 않았다. API 경로는 12개이고 오류 응답은 message 항목 하나만 담은 JSON으로 통일했다.</p>
+
+          <p class="para">테스트는 xUnit으로 79개를 두었다. 단위 테스트 46개는 RSS 파서, 카테고리 분류, 템플릿, 샘플, 트렌드 서비스를 다루고, 통합 테스트 33개는 Trends 6개, Ideas 23개, 웹 화면과 Swagger 4개로 나뉜다. 외부 네트워크 없이 돌게 하려고 Google Trends 호출을 가짜 HttpMessageHandler로 바꿔 끼운다. <code>dotnet test</code>를 두 번 연달아 돌려 79개가 모두 통과하는 것을 확인했고, 빌드는 경고 0, 오류 0이다. 서버를 직접 띄워 <code>GET /api/trends</code> 200과 20건 응답, 글감 등록 201, 마크다운 200도 확인했다. 실행은 저장소 루트에서 <code>dotnet run --project src/BlogTrendTracker</code>이고, 웹 화면은 http://localhost:5180, Swagger는 http://localhost:5180/swagger에서 열린다.</p>
+
+          <div class="gallery two" style="margin-top:20px">
+            <figure class="shot">
+              <a href="assets/blog-trends.png" target="_blank" rel="noopener" aria-label="BlogTrendTracker 실시간 인기검색어 화면 크게 보기"><img src="assets/blog-trends.png" width="1280" height="900" loading="lazy" alt="BlogTrendTracker 실시간 인기검색어 화면"></a>
+              <figcaption><b>실시간 인기검색어 화면.</b> 실시간 항목과 샘플 항목을 배지로 구분하고, 카테고리별 카드의 버튼으로 글감을 저장한다.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/blog-ideas.png" target="_blank" rel="noopener" aria-label="BlogTrendTracker 내 글감 보드 화면 크게 보기"><img src="assets/blog-ideas.png" width="1280" height="900" loading="lazy" alt="BlogTrendTracker 내 글감 보드 화면"></a>
+              <figcaption><b>내 글감 보드.</b> 상태별 통계, 필터와 검색, 상태 변경, 마크다운 복사와 내보내기가 있다.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== CAREER ===================== -->
+  <section class="block" id="career">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="n">03 · EXPERIENCE</div>
+        <h2>실무 경력과 기존 프로젝트</h2>
+        <p>웹 개발 경력은 3년 8개월이다. 퍼블리싱으로 시작해 프론트엔드와 관리자페이지를 거쳐 C# 기반 웹사이트 기능 개발까지 맡았다.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="job">
+          <div class="when">2024.02 ~ 2025.11<small>1년 10개월</small></div>
+          <div>
+            <div class="co">(주)기프티비즈</div>
+            <div class="role">웹개발 · 주임 · 연구개발팀</div>
+            <p class="what">모바일짱 기프티콘 판매 웹사이트 UI/UX 구현과 기능 개발(C#, JavaScript, MySQL). 신규 서비스 론칭, 사용자·관리자 UI/UX 기획과 가이드 제작, 관리자페이지 기능 개발.</p>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2022.12 ~ 2023.12<small>1년 1개월</small></div>
+          <div>
+            <div class="co">주식회사 씨아이앤텍</div>
+            <div class="role">기업부설연구소 · 사원</div>
+            <p class="what">음식점 주문예약 애플리케이션 화면과 기능을 개발하고 JSP·Java로 관리자페이지를 만들었다. 신규 기능 쿼리를 작성했고 퍼블리싱과 프론트엔드·백엔드를 함께 맡았다. 보험사 SI 현장에 약 8개월 파견되어 서식 화면과 스크립트 작업을 했다.</p>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2021.08 ~ 2022.04<small>9개월</small></div>
+          <div>
+            <div class="co">(주)이타</div>
+            <div class="role">기업부설연구소 · 연구원</div>
+            <p class="what">프론트엔드를 맡았다. Vue 3 기반 플랫폼 애플리케이션과 주요 컴포넌트를 개발하고 버전을 관리했으며, JavaScript로 동적 타입을 분석했다.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h3">기존 프로젝트</h3>
+      <div class="grid3">
+        <div class="card">
+          <div class="ph"><span class="pt">모바일짱 (기프티콘 판매 웹사이트)</span><span class="py">2024.05 ~ 2025.05</span></div>
+          <div class="ps">(주)기프티비즈 · 사용자 페이지 구현·개발</div>
+          <p class="pd">사용자 페이지 UI/UX 구현과 기능 개발, UI/UX 기획과 가이드 제작을 맡았다. 개발자 3명이 참여했고 콘텐츠 기획·제작 기여도는 70%다. 화면 구조를 정리해 개발 착수를 앞당겼고, 반응형 기준을 명확히 해 수정 공수를 줄였다.</p>
+          <div class="pf">C#, JavaScript, MySQL · <a href="https://www.mobilezzang.co.kr/" target="_blank" rel="noopener">mobilezzang.co.kr</a></div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="pt">밤이야 (술집 예약 애플리케이션)</span><span class="py">(주)씨아이앤텍</span></div>
+          <div class="ps">UI/UX 디자인·구현, 주문 예약 데이터 송수신</div>
+          <p class="pd">주문 예약 애플리케이션의 화면과 기능을 개발하고, 관리자페이지와 데이터 송수신을 연결했다. 4명이 참여했고 시니어 1명, 주니어 3명 구성에서 프론트엔드 기여도는 40%다.</p>
+          <div class="pf">HTML/CSS/JavaScript, JSP, Java, MySQL</div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="pt">FULLMANI (올데이풀마니 홈페이지)</span><span class="py">2021.09 ~ 2021.12</span></div>
+          <div class="ps">(주)이타 · 샐러드 전문점 홈페이지</div>
+          <p class="pd">샐러드 전문점 홈페이지의 UI/UX 디자인과 기획, 퍼블리싱을 맡았다. 3명이 참여했고 기획 1명, 퍼블리셔 2명 구성에서 퍼블리싱 기여도는 60%다. 브랜드가 문을 닫아 지금은 사이트가 운영되지 않는다.</p>
+          <div class="pf">HTML, CSS, JavaScript, slick</div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="pt">(주)이타 홈페이지</span><span class="py">2021.08 ~ 2021.09</span></div>
+          <div class="ps">(주)이타 · 기업 홈페이지</div>
+          <p class="pd">홈페이지 UI/UX 디자인과 기획을 맡았다.</p>
+          <div class="pf">HTML, CSS, JavaScript, slick</div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="pt">카페 오더 플랫폼 신규 개발</span><span class="py">2022.01 ~ 2022.05</span></div>
+          <div class="ps">(주)이타 · Vue 3 플랫폼 애플리케이션</div>
+          <p class="pd">UI/UX 설계와 프론트엔드 개발을 맡았다. 프로젝트의 각종 컴포넌트를 관리하고 개발했으며 기여도는 80%다. 데모는 <a href="https://hayul2.github.io/demo/" target="_blank" rel="noopener">hayul2.github.io/demo/</a>에 있다.</p>
+          <div class="pf">Vue 3, JavaScript, Git</div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="pt">보험사 SI 파견</span><span class="py">약 8개월</span></div>
+          <div class="ps">주식회사 씨아이앤텍 · 서식 화면 개발</div>
+          <p class="pd">보험사 SI 현장에서 서식 화면을 개발하고 스크립트 작업을 했다.</p>
+          <div class="pf">JSP, Java, JavaScript</div>
+        </div>
+      </div>
+
+      <div class="callout"><b>실무에서 맡은 범위</b>세 회사 모두 화면을 만드는 일에서 시작했다. 이타에서는 Vue 3 컴포넌트를 관리하고 개발했고, 씨아이앤텍에서는 주문예약 관리자페이지와 데이터 송수신을 JSP·Java로 만들었다. 기프티비즈에서는 C#과 JavaScript, MySQL로 기프티콘 판매 사이트의 사용자 페이지와 관리자페이지 기능을 개발했다.</div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="n">04 · EDUCATION &amp; MORE</div>
+        <h2>학력, 자격, 공개 저장소</h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="card">
+          <h3 class="h3" style="margin-top:0">학력</h3>
+          <dl class="kv">
+            <div><dt>2023.03 ~ 2027.02</dt><dd><b>한국방송통신대학교</b> 컴퓨터과학과 · 졸업예정</dd></div>
+            <div><dt>2008.03 ~ 2011.02</dt><dd>부산부경보건고등학교 · 졸업</dd></div>
+          </dl>
+        </div>
+        <div class="card">
+          <h3 class="h3" style="margin-top:0">교육 · 자격</h3>
+          <dl class="kv">
+            <div><dt>2020.12 ~ 2021.05</dt><dd>그린컴퓨터아카데미 웹퍼블리셔 과정 수료</dd></div>
+            <div><dt>2014.10</dt><dd>워드프로세서 1급 · 대한상공회의소</dd></div>
+            <div><dt>2011.02</dt><dd>1종보통운전면허 · 경찰청</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="h3">보유 기술</h3>
+      <div class="table-wrap">
+        <table class="tbl nowrap">
+          <thead><tr><th>구분</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>언어</td><td>C#, JavaScript, Java, HTML5, CSS3, JSP</td></tr>
+            <tr><td>프레임워크 · 라이브러리</td><td>ASP.NET Core 8, WinForms, EF Core 8, Dapper, Vue.js, jQuery, Bootstrap, Ajax, Node.js</td></tr>
+            <tr><td>데이터베이스</td><td>SQLite, MySQL, MariaDB</td></tr>
+            <tr><td>도구 · 문서</td><td>Swagger/OpenAPI, Git, GitHub, xUnit, ClosedXML, HtmlAgilityPack, Figma, Jira/Confluence, Excel, PowerPoint</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h3">공개 저장소</h3>
+      <div class="repos">
+        <div class="repo"><span class="nm">Qoo10-Project</span><span class="ds">Qoo10 상품 수집·공유 도구 · WinForms + ASP.NET Core 8 + MySQL</span><a href="https://github.com/hayul2/Qoo10-Project" target="_blank" rel="noopener">github.com/hayul2/Qoo10-Project ↗</a></div>
+        <div class="repo"><span class="nm">blog-trend-tracker</span><span class="ds">인기검색어 기반 블로그 글감 보드 · ASP.NET Core 8 + EF Core + Vanilla JS · 테스트 79개</span><a href="https://github.com/hayul2/blog-trend-tracker" target="_blank" rel="noopener">github.com/hayul2/blog-trend-tracker ↗</a><a href="https://hayul2.github.io/blog-trends/" target="_blank" rel="noopener">라이브 데모 ↗</a></div>
+      </div>
+
+      <h3 class="h3">지원 정보</h3>
+      <div class="card">
+        <dl class="kv">
+          <div><dt>이름</dt><dd>김하율</dd></div>
+          <div><dt>희망 직무</dt><dd>C# / .NET 백엔드 개발, 웹 개발 (프론트엔드·백엔드)</dd></div>
+          <div><dt>희망 지역</dt><dd>서울 전체</dd></div>
+          <div><dt>경력</dt><dd>3년 8개월</dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/hayul2" target="_blank" rel="noopener">github.com/hayul2</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <span><b>김하율</b> · C# / .NET 개발자 · 2026.12</span>
+    <span><a href="https://github.com/hayul2" target="_blank" rel="noopener">github.com/hayul2</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var links = document.getElementById('navLinks');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

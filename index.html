@@ -470,6 +470,7 @@
           <div class="p-links">
             <span class="period">2026.12 · ASP.NET Core 8 + EF Core 8 + SQLite</span>
             <a class="gh-link" href="https://github.com/hayul2/blog-trend-tracker" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+            <a class="gh-link" href="https://hayul2.github.io/blog-trends/" target="_blank" rel="noopener">라이브 데모 ↗</a>
           </div>
         </div>
         <div class="p-body">
@@ -477,7 +478,7 @@
             <span class="badge">ASP.NET Core 8</span><span class="badge">EF Core 8</span><span class="badge">SQLite</span><span class="badge">HTML / CSS / JavaScript</span><span class="badge g">xUnit 79</span>
           </div>
 
-          <p class="para">블로그 글감을 찾을 때마다 여러 사이트를 돌아다니고 메모장에 옮겨 적는 일이 번거로워서 만든 개인용 도구다. Google Trends 한국 일간 인기검색어를 받아 카테고리별로 보여주고, 끌리는 키워드는 카드의 저장 버튼을 눌러 글감으로 옮긴다. 옮길 때 카테고리에 맞는 제목 후보 5개와 마크다운 아웃라인이 함께 만들어진다. 혼자 쓰려고 만든 것이라 로그인이나 배포 기능은 없다.</p>
+          <p class="para">블로그 글감을 찾을 때마다 여러 사이트를 돌아다니고 메모장에 옮겨 적는 일이 번거로워서 만든 개인용 도구다. Google Trends 한국 일간 인기검색어를 받아 카테고리별로 보여주고, 끌리는 키워드는 카드의 저장 버튼을 눌러 글감으로 옮긴다. 옮길 때 카테고리에 맞는 제목 후보 5개와 마크다운 아웃라인이 함께 만들어진다. 혼자 쓰려고 만든 것이라 로그인은 없다. 서버 없이 돌아가는 정적 데모를 <a href="https://hayul2.github.io/blog-trends/" target="_blank" rel="noopener">https://hayul2.github.io/blog-trends/</a> 에 올려 두었다. 인기검색어 스냅샷을 보여주고, 글감은 브라우저 저장소에 남긴다.</p>
 
           <p class="para">서버는 ASP.NET Core 8 Web API와 EF Core 8, SQLite로 만들었다. 인기검색어는 Google Trends KR 일간 RSS에서 title, ht:approx_traffic, ht:news_item을 읽어 파싱하고, 제목이 비었거나 중복인 항목과 http가 아닌 뉴스 링크는 뺀다. 받아 온 결과는 30분 동안 캐시하고, <code>POST /api/trends/refresh</code>를 부르면 다시 받는다. 피드를 못 가져오거나 실시간 항목이 없는 카테고리는 내장 샘플로 채우고, 각 항목에는 live인지 sample인지 표시가 붙는다. 키워드 분류는 여행·맛집, IT·개발, 생활·재테크, 이슈 네 가지다.</p>
 
@@ -622,7 +623,7 @@
       <h3 class="h3">공개 저장소</h3>
       <div class="repos">
         <div class="repo"><span class="nm">Qoo10-Project</span><span class="ds">Qoo10 상품 수집·공유 도구 · WinForms + ASP.NET Core 8 + MySQL</span><a href="https://github.com/hayul2/Qoo10-Project" target="_blank" rel="noopener">github.com/hayul2/Qoo10-Project ↗</a></div>
-        <div class="repo"><span class="nm">blog-trend-tracker</span><span class="ds">인기검색어 기반 블로그 글감 보드 · ASP.NET Core 8 + EF Core + Vanilla JS · 테스트 79개</span><a href="https://github.com/hayul2/blog-trend-tracker" target="_blank" rel="noopener">github.com/hayul2/blog-trend-tracker ↗</a></div>
+        <div class="repo"><span class="nm">blog-trend-tracker</span><span class="ds">인기검색어 기반 블로그 글감 보드 · ASP.NET Core 8 + EF Core + Vanilla JS · 테스트 79개</span><a href="https://github.com/hayul2/blog-trend-tracker" target="_blank" rel="noopener">github.com/hayul2/blog-trend-tracker ↗</a><a href="https://hayul2.github.io/blog-trends/" target="_blank" rel="noopener">라이브 데모 ↗</a></div>
       </div>
 
       <h3 class="h3">지원 정보</h3>
